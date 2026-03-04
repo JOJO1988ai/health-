@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ヘルスダッシュ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>ヘルスダッシュ</h1>
+      <p class="subtitle">日々の健康データ + Oura Ringスコアを一元管理</p>
+
+      <section class="card">
+        <h2>① Ouraスクショ読み込み（OCR）</h2>
+        <p class="hint">Ouraアプリのスコア画面スクショを選ぶと、Readiness / Sleep / Activity を自動抽出します。</p>
+        <input type="file" id="oura-image" accept="image/*" />
+        <div class="actions">
+          <button id="ocr-button" type="button">スクショを読み取る</button>
+        </div>
+        <p id="ocr-status" class="hint">画像を選択して「スクショを読み取る」を押してください。</p>
+        <details>
+          <summary>OCRテキスト（デバッグ表示）</summary>
+          <pre id="ocr-raw">まだ読み取りしていません。</pre>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>② 今日の記録</h2>
+        <form id="health-form">
+          <label>
+            日付
+            <input type="date" id="record-date" required />
+          </label>
+          <label>
+            歩数
+            <input type="number" id="steps" min="0" required />
+          </label>
+          <label>
+            水分摂取（ml）
+            <input type="number" id="water" min="0" required />
+          </label>
+          <label>
+            睡眠時間（時間）
+            <input type="number" id="sleep-hours" min="0" step="0.1" required />
+          </label>
+
+          <div class="grid-3">
+            <label>
+              Oura Readiness
+              <input type="number" id="oura-readiness" min="0" max="100" />
+            </label>
+            <label>
+              Oura Sleep
+              <input type="number" id="oura-sleep" min="0" max="100" />
+            </label>
+            <label>
+              Oura Activity
+              <input type="number" id="oura-activity" min="0" max="100" />
+            </label>
+          </div>
+
+          <button type="submit">記録を保存する</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>最新データ</h2>
+        <div class="stats">
+          <div><span>日付:</span> <strong id="latest-date">-</strong></div>
+          <div><span>歩数:</span> <strong id="latest-steps">-</strong></div>
+          <div><span>水分:</span> <strong id="latest-water">-</strong></div>
+          <div><span>睡眠:</span> <strong id="latest-sleep-hours">-</strong></div>
+          <div><span>Readiness:</span> <strong id="latest-readiness">-</strong></div>
+          <div><span>Sleep Score:</span> <strong id="latest-sleep-score">-</strong></div>
+          <div><span>Activity Score:</span> <strong id="latest-activity-score">-</strong></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>アドバイス</h2>
+        <p id="advice">データを記録してアドバイスを確認しましょう。</p>
+      </section>
+
+      <section class="card">
+        <div class="history-header">
+          <h2>履歴</h2>
+          <button id="clear-history" type="button" class="danger">履歴を全削除</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
